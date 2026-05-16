@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Judge - 在线判题系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Online Judge</h1>
+            <nav>
+                <button class="nav-btn active" data-page="problems">题目列表</button>
+                <button class="nav-btn" data-page="submissions">提交记录</button>
+                <button class="nav-btn" data-page="ranking">排行榜</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="problems-page" class="page active">
+                <h2>题目列表</h2>
+                <table class="problems-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>标题</th>
+                            <th>时间限制</th>
+                            <th>内存限制</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="problems-list"></tbody>
+                </table>
+            </section>
+
+            <section id="problem-detail-page" class="page">
+                <button class="back-btn" onclick="showProblems()">← 返回列表</button>
+                <div id="problem-detail"></div>
+                <div class="submit-section">
+                    <h3>提交代码</h3>
+                    <textarea id="code-editor" placeholder="在这里输入 Python 代码..."></textarea>
+                    <button class="submit-btn" onclick="submitCode()">提交判题</button>
+                    <div id="judge-result"></div>
+                </div>
+            </section>
+
+            <section id="submissions-page" class="page">
+                <h2>提交记录</h2>
+                <div id="submissions-list"></div>
+            </section>
+
+            <section id="ranking-page" class="page">
+                <h2>统计信息</h2>
+                <div id="ranking-stats"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="code-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <pre><code id="modal-code"></code></pre>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
